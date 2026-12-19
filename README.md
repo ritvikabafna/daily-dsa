@@ -46,6 +46,11 @@ Daily DSA is a full-stack algorithmic problem-solving platform and interview pre
 - Strict process sandboxing, 5-second execution timeout, and 1MB output buffer cap.
 - Custom `stdin` mode for interactive debugging.
 
+### 🔐 8. Email OTP Signup Verification
+- **Real 6-Digit Email OTP**: Sends genuine verification codes via **Nodemailer + Gmail SMTP** before account activation.
+- **Security & Rate Limiting**: Bcrypt-hashed OTPs and passwords, 5-minute OTP expiration, 5-attempt verification cap, and 60-second resend cooldown (max 5 resends per 15 minutes).
+- **HTTP-Only JWT Sessions**: Secure session cookies with `bcryptjs` password verification.
+
 ---
 
 ## 🛠️ Tech Stack
@@ -54,8 +59,8 @@ Daily DSA is a full-stack algorithmic problem-solving platform and interview pre
 - **AI SDK**: `@google/genai` (Google Gemini 2.5/2.0 Flash)
 - **Code Editor**: Monaco Editor (`@monaco-editor/react`)
 - **Database**: MongoDB Atlas with Mongoose ODM
-- **Authentication**: JWT (JSON Web Tokens) with HTTP-only cookies & `bcryptjs`
-- **Testing**: Node.js Native Test Runner (34 integration tests)
+- **Authentication & Email**: JWT (JSON Web Tokens) with HTTP-only cookies, `bcryptjs`, and `nodemailer` (Gmail SMTP)
+- **Testing**: Node.js Native Test Runner
 
 ---
 
@@ -72,8 +77,11 @@ Create or verify `.env.local` in the project root:
 MONGODB_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret_key
 GEMINI_API_KEY=your_gemini_api_key_here
+GMAIL_USER=your_gmail_address@gmail.com
+GMAIL_APP_PASSWORD=your_16_char_gmail_app_password
+GMAIL_FROM="Daily DSA <your_gmail_address@gmail.com>"
 ```
-> *Tip: You can get a free Gemini API key in 10 seconds from [Google AI Studio](https://aistudio.google.com).*
+> *Tips: Get a free Gemini API key from [Google AI Studio](https://aistudio.google.com), and generate a Gmail App Password under Google Account → Security → 2-Step Verification → App passwords.*
 
 ### 3. Run the Development Server
 ```bash
@@ -85,7 +93,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## 🧪 Testing & Verification
 
-Run the complete automated test suite (34 integration tests):
+Run the complete automated test suite:
 ```bash
 npm test
 ```

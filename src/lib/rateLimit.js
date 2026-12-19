@@ -76,6 +76,17 @@ export const aiLimiter = new RateLimiter({
   maxRequests: 10,
 });
 
+// 5. Signup OTP resend & verify rate limiters
+export const otpResendLimiter = new RateLimiter({
+  windowMs: 15 * 60 * 1000,
+  maxRequests: 10,
+});
+
+export const otpVerifyLimiter = new RateLimiter({
+  windowMs: 15 * 60 * 1000,
+  maxRequests: 20,
+});
+
 export function getClientIp(request) {
   if (!request || !request.headers) {
     return "127.0.0.1";
